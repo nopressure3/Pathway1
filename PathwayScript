@@ -1,0 +1,13 @@
+local url = "https://script-auth-api.dwonderrr3.workers.dev/ui"
+
+local success, result = pcall(function()
+    local source = game:HttpGet(url)
+    local scriptFunction = loadstring(source)
+
+    assert(scriptFunction, "Failed to compile script")
+    return scriptFunction()
+end)
+
+if not success then
+    warn("Script failed: " .. tostring(result))
+end
